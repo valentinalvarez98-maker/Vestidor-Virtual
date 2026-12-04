@@ -10,6 +10,15 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="fatal" hidden role="alert" style="background:#fbe9e7;border-bottom:1px solid #e0b4ac;padding:12px 20px;font:14px/1.5 'DM Sans',sans-serif"></div>
+<script>
+(function(){var f=document.getElementById('fatal'),det='';
+function show(m){f.hidden=false;f.innerHTML='<b>La página no pudo arrancar.</b> '+m+(det?'<br><small>Detalle técnico: '+det+'</small>':'')}
+window.addEventListener('error',function(e){if(e.message&&e.message!=='Script error.')det=String(e.message).replace(/</g,'&lt;')+(e.lineno?' (línea '+e.lineno+')':'')});
+window.addEventListener('load',function(){setTimeout(function(){
+ if(!window.VESTIDOR_OK)show('No se cargó bien <code>script.js</code>. Revisá que el archivo esté en la misma carpeta que <code>index.html</code>, que se llame exactamente <code>script.js</code> (no <code>script.js.txt</code>) y que la línea <code>const CONFIG={API_URL:\'...\'};</code> conserve las comillas y el punto y coma.');
+},1500)})})();
+</script>
 <header class="top">
   <h1>Mi vestidor</h1>
   <nav id="nav">
