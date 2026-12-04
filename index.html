@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi vestidor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Mi vestidor</h1>
+  <nav id="nav">
+    <button data-v="home" class="on">Inicio</button>
+    <button data-v="ropa">Mi ropa</button>
+    <button data-v="outfits">Outfits</button>
+    <button data-v="armar">Armá tu outfit</button>
+    <button data-v="favs">Favoritos</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="view on">
+    <div id="stats" class="stats"></div>
+    <h2>Por categoría</h2>
+    <div id="bars" class="bars"></div>
+    <h2>Últimas prendas</h2>
+    <div id="recent" class="grid small"></div>
+  </section>
+
+  <section id="ropa" class="view">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Buscar por nombre">
+      <select id="fCat"></select><select id="fCol"></select><select id="fSea"></select><select id="fSty"></select>
+      <select id="sort"><option value="new">Más nuevas</option><option value="old">Más antiguas</option></select>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="outfits" class="view">
+    <div class="bar">
+      <select id="occ"></select>
+      <button class="btn" id="gen">Generar outfit</button>
+    </div>
+    <div id="genOut" class="outfits"></div>
+  </section>
+
+  <section id="armar" class="view">
+    <div class="studio">
+      <div class="stage">
+        <div id="stageSvg"></div>
+        <div class="row">
+          <button class="btn ghost" id="clear">Quitar todo</button>
+          <button class="btn" id="saveFav">Guardar favorito</button>
+        </div>
+        <p id="editNote" class="muted"></p>
+      </div>
+      <div class="closet">
+        <div id="catTabs" class="tabs"></div>
+        <div id="catItems" class="grid small"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="favs" class="view">
+    <div id="favGrid" class="outfits"></div>
+  </section>
+</main>
+
+<button class="fab btn" id="add">+ Agregar prenda</button>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2 id="dlgT">Agregar prenda</h2>
+    <label class="photo" id="photoBox">
+      <img id="prev" alt="" hidden><span id="prevTxt">Tocá para subir una foto</span>
+      <input type="file" id="file" accept="image/*" hidden>
+    </label>
+    <label>Nombre<input id="nombre" required></label>
+    <div class="two">
+      <label>Categoría<select id="categoria" required></select></label>
+      <label>Subcategoría<input id="subcategoria" placeholder="Ej: jean, blazer"></label>
+    </div>
+    <div class="two">
+      <label>Color<input id="color" required></label>
+      <label>Estampado<input id="estampado" placeholder="Liso, rayas…"></label>
+    </div>
+    <div class="two">
+      <label>Temporada<select id="temporada"></select></label>
+      <label>Estilo<select id="estilo"></select></label>
+    </div>
+    <label>Tipo de calce<select id="calce"></select></label>
+    <label id="usoBox" hidden>Dónde se usa<select id="uso"></select></label>
+    <label>Descripción<textarea id="descripcion" rows="2"></textarea></label>
+    <div class="row">
+      <button type="button" class="btn ghost" id="cancel">Cancelar</button>
+      <button class="btn">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="view"><div id="viewBody"></div><div class="row"><button class="btn ghost" id="viewClose">Cerrar</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
